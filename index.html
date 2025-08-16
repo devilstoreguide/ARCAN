@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Software Setup & Troubleshooting</title>
+  <meta name="description" content="Clean, safe instructions for installing prerequisites, configuring overlays, and troubleshooting common issues." />
+  <style>
+    :root{
+      --bg1:#f8fafc; /* slate-50 */
+      --bg2:#eef2ff; /* indigo-50 */
+      --card:#ffffffcc; /* white/80 */
+      --text:#0b1020;
+      --muted:#5b6475;
+      --border:rgba(0,0,0,.06);
+      --shadow:0 10px 30px rgba(2,6,23,.06);
+      --radius:22px;
+      --accent:#0f172a;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji;
+      color:var(--text);
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    }
+    a{color:inherit}
+    .container{max-width:1120px; margin:0 auto; padding:0 16px}
+    .header{position:sticky; top:0; z-index:40; backdrop-filter:saturate(180%) blur(14px); background:rgba(255,255,255,.7); border-bottom:1px solid var(--border)}
+    .header-inner{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{display:flex; gap:12px; align-items:center}
+    .brand-badge{width:36px; height:36px; border-radius:12px; background:#eef2ff; display:grid; place-items:center; border:1px solid var(--border)}
+    .brand-badge svg{width:18px; height:18px}
+    nav{display:none; gap:16px}
+    nav a{font-size:14px; text-decoration:none}
+    @media (min-width: 768px){ nav{display:flex} }
+
+    .hero{padding:56px 0}
+    .card{background:var(--card); border:1px solid var(--border); border-radius:28px; padding:28px; box-shadow:var(--shadow)}
+    .hero-grid{display:flex; flex-direction:column; gap:24px}
+    .cta{display:inline-flex; align-items:center; gap:10px; background:var(--accent); color:#fff; padding:12px 18px; border-radius:16px; text-decoration:none; font-weight:600}
+
+    main{padding:0 0 72px}
+    section{scroll-margin-top:96px}
+    .section{background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-top:28px}
+    .section h2{display:flex; align-items:center; gap:10px; font-size:22px; margin:0 0 12px}
+    .muted{color:var(--muted)}
+    ul,ol{margin:0; padding-left:22px}
+    kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.9em; border:1px solid var(--border); padding:2px 6px; border-radius:6px; background:#fff}
+
+    .note{display:flex; gap:12px; align-items:flex-start; border:1px solid var(--border); border-radius:16px; padding:12px 14px; background:#fff7ed}
+
+    details{border:1px solid var(--border); border-radius:16px; padding:12px 14px; background:#fff}
+    details + details{margin-top:12px}
+    summary{cursor:pointer; list-style:none}
+    summary::-webkit-details-marker{display:none}
+    .faq-title{display:flex; justify-content:space-between; align-items:center; gap:8px}
+
+    footer{color:var(--muted); font-size:14px; padding-top:24px}
+    .footer-row{display:flex; flex-direction:column; gap:12px}
+    @media (min-width: 768px){ .footer-row{flex-direction:row; justify-content:space-between; align-items:center} }
+
+    .pill{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); background:#fff; padding:6px 10px; border-radius:999px; font-size:12px}
+    .pills{display:flex; flex-wrap:wrap; gap:8px}
+
+    .grid2{display:grid; grid-template-columns:1fr; gap:14px}
+    @media (min-width:640px){ .grid2{grid-template-columns:1fr 1fr} }
+
+    .btn-tile{display:block; text-decoration:none; border:1px solid var(--border); border-radius:16px; padding:18px; background:#fff; transition:transform .15s ease, box-shadow .15s ease}
+    .btn-tile:hover{transform:translateY(-2px); box-shadow:var(--shadow)}
+
+    .icon{width:18px; height:18px}
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <!-- shield icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div style="font-weight:700">Software Setup & Troubleshooting</div>
+          <div class="muted" style="font-size:12px">Clean, safe instructions for getting started</div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#before">Before You Begin</a>
+        <a href="#prereq">Prerequisites</a>
+        <a href="#overlays">Overlays</a>
+        <a href="#start">Start Guide</a>
+        <a href="#errors">Errors</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container hero">
+    <div class="card hero-grid">
+      <div>
+        <h1 style="margin:0 0 8px; font-size:32px; line-height:1.15">Get Set Up in Minutes</h1>
+        <p class="muted" style="max-width:720px">Follow this step-by-step guide to verify your system, install required runtimes, configure overlays, and start your software smoothly.</p>
+      </div>
+      <div class="pills">
+        <span class="pill" title="Windows 10/11 supported">
+          <!-- check icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          Windows 10/11
+        </span>
+        <span class="pill" title="Visual C++ Redistributable 2015-2022">
+          <!-- download icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          VC++ 2015–2022
+        </span>
+        <span class="pill" title="Discord overlay">
+          <!-- plug icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-4"/><path d="M19 15l-7-7-7 7"/></svg>
+          Discord Overlay
+        </span>
+      </div>
+      <div>
+        <a class="cta" href="#start">
+          <!-- rocket icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15a7 7 0 0 0 9 4l5-5a7 7 0 0 0-4-9l-3 3-2 6-5 1 3-3"/></svg>
+          Start Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" role="main">
+    <section id="before" class="section" aria-labelledby="before-title">
+      <h2 id="before-title">
+        <!-- book icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M20 22H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20z"/></svg>
+        IMPORTANT TO READ
+      </h2>
+      <ul>
+        <li><strong>Check Windows compatibility:</strong> Ensure your Windows version matches the software’s supported versions as described by the vendor.</li>
+        <li><strong>Read all instructions</strong> before activating any product key.</li>
+        <li><strong>Restart your PC</strong> once before the first launch (required).</li>
+        <li><strong>Refunds:</strong> After activating a key, refunds are typically not possible if your OS isn’t supported—confirm first.</li>
+      </ul>
+    </section>
+
+    <section id="prereq" class="section" aria-labelledby="prereq-title">
+      <h2 id="prereq-title">
+        <!-- download icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Install Required Runtimes & Apps
+      </h2>
+      <ol>
+        <li><strong>Fix missing DLL errors</strong> (e.g., <code>MSVCR110.dll</code>, <code>VCRUNTIME140_1.dll</code>) by installing the <em>Microsoft Visual C++ Redistributable for Visual Studio 2015–2022</em> (both x86 & x64) from Microsoft’s official site. <span class="muted">Reboot after install.</span></li>
+        <li><strong>Install Discord</strong> (desktop app) if your software relies on Discord presence or overlay features. Use the official download.</li>
+      </ol>
+    </section>
+
+    <section id="overlays" class="section" aria-labelledby="overlays-title">
+      <h2 id="overlays-title">
+        <!-- keyboard icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01"/></svg>
+        Overlay Settings (EA App / Discord)
+      </h2>
+      <div>
+        <h3 style="margin-top:0.25rem">Disable EA App In‑Game Overlay (if required)</h3>
+        <p>Open the EA App → <em>Settings → Application</em> and toggle off <em>Enable EA In‑Game overlay</em>. Restart the EA App afterwards.</p>
+      </div>
+      <div>
+        <h3>Enable Discord In‑Game Overlay</h3>
+        <ol>
+          <li>Open Discord → <em>User Settings</em> (gear icon).</li>
+          <li>Go to <em>Game Overlay</em> and enable <em>In‑game overlay</em>.</li>
+          <li>Under <em>Registered Games</em>, make sure your game/app shows as “Added” and overlay is toggled on.</li>
+          <li>Optionally set the overlay toggle key (default often <kbd>Shift</kbd>+<kbd>`</kbd>), or choose your own.</li>
+        </ol>
+      </div>
+      <div class="note" role="note" aria-label="Overlay tip">
+        <!-- alert icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p style="margin:0"><strong>Tip:</strong> Avoid running multiple overlays if they conflict. If you see UI glitches, disable secondary overlays and relaunch.</p>
+      </div>
+    </section>
+
+    <section id="start" class="section" aria-labelledby="start-title">
+      <h2 id="start-title">
+        <!-- wrench icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l2.4-2.4a4 4 0 1 1-5.7-5.7z"/><path d="M5 8l-3 3 11 11 3-3z"/></svg>
+        Starting Instructions
+      </h2>
+      <ol>
+        <li>Ensure overlays are configured (EA App disabled if needed; Discord overlay enabled).</li>
+        <li>Unzip the program to a simple path like <code>Desktop</code> (avoid deeply nested folders).</li>
+        <li>Right‑click the main executable and choose <em>Run as administrator</em>.</li>
+        <li>Enter your license key and select <em>Login</em>.</li>
+        <li>If the loader closes unexpectedly, reopen it and continue.</li>
+        <li>Click the <em>Launch</em> icon when ready.</li>
+        <li>When you see “Successful launch. Start the game”, click <em>OK</em>, then start your game or target app.</li>
+        <li>After the game reaches the main menu, press <kbd>Home</kbd> (or your configured toggle) to open/close the in‑app menu.</li>
+      </ol>
+      <p class="muted" style="font-size:12px; margin-top:10px">Reminder: Always follow the software’s EULA and your game’s Terms of Service. Use third‑party tools responsibly.</p>
+    </section>
+
+    <section id="errors" class="section" aria-labelledby="errors-title">
+      <h2 id="errors-title">
+        <!-- help circle icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Common Issues & Quick Fixes
+      </h2>
+      <details>
+        <summary>
+          <div class="faq-title"><span>Menu or overlay doesn’t open on first try</span><span aria-hidden>▶</span></div>
+        </summary>
+        <ul>
+          <li>Restart your PC once.</li>
+          <li>Ensure EA App overlay is disabled (if applicable).</li>
+          <li>Ensure Discord overlay is enabled and running for the correct app/game.</li>
+          <li>Press the <kbd>Home</kbd> key multiple times or remap the overlay toggle in your settings.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>
+          <div class="faq-title"><span>Missing DLL: MSVCR110.dll or VCRUNTIME140_1.dll</span><span aria-hidden>▶</span></div>
+        </summary>
+        <p>Install the official <em>Microsoft Visual C++ Redistributable 2015–2022</em> (both x86 and x64) and reboot afterwards.</p>
+      </details>
+      <details>
+        <summary>
+          <div class="faq-title"><span>No menu in the game after launch</span><span aria-hidden>▶</span></div>
+        </summary>
+        <ul>
+          <li>Confirm Discord overlay is enabled for the running game.</li>
+          <li>Verify your hotkey (default may be <kbd>Home</kbd>).</li>
+          <li>If still stuck, restart the PC and try again with fewer background overlays.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="support" class="section" aria-labelledby="support-title">
+      <h2 id="support-title">
+        <!-- plug icon -->
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-4"/><path d="M19 15l-7-7-7 7"/></svg>
+        Need Help?
+      </h2>
+      <p>If issues persist, contact your official support channel.</p>
+      <div class="grid2">
+        <a class="btn-tile" href="#" aria-label="Open support channel">
+          <div class="muted" style="font-size:13px">Support Channel</div>
+          <div style="font-weight:600">Add your official Discord or help desk URL</div>
+        </a>
+        <a class="btn-tile" href="#" aria-label="Open documentation">
+          <div class="muted" style="font-size:13px">Documentation</div>
+          <div style="font-weight:600">Link to full user guide / FAQ</div>
+        </a>
+      </div>
+      <p class="muted" style="font-size:12px; margin-top:10px">Security tip: Only download software and runtimes from official sources. Keep your OS up to date.</p>
+    </section>
+
+    <footer>
+      <div class="footer-row">
+        <div>© <span id="year"></span> Your Brand. All rights reserved.</div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+          <a href="#" style="text-decoration:none">Terms of Use</a>
+          <span aria-hidden>•</span>
+          <a href="#" style="text-decoration:none">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
